@@ -15,4 +15,24 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('should not reflect value prop to attribute for performance', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    const elm = page.root as HTMLElement;
+    const component = page.rootInstance as UiInput;
+
+    component.value = 'test value';
+    await page.waitForChanges();
+
+    // Verification: Attribute should NOT update (Performance optimization)
+    expect(elm.getAttribute('value')).toBeNull();
+
+    // Verification: Inner input value SHOULD update (Functional correctness)
+    const innerInput = page.root.shadowRoot.querySelector('input');
+    expect(innerInput.value).toBe('test value');
+  });
 });
