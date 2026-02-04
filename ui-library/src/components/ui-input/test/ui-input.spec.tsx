@@ -15,4 +15,21 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('does NOT reflect value prop to attribute for performance', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    page.root.value = 'test value';
+    await page.waitForChanges();
+
+    // Attribute should NOT be updated
+    expect(page.root.getAttribute('value')).toBeNull();
+
+    // Internal input should still have the value
+    const input = page.root.shadowRoot.querySelector('input');
+    expect(input.value).toBe('test value');
+  });
 });
