@@ -15,4 +15,13 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('passes value prop to inner input', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input value="test value"></ui-input>`,
+    });
+    const input = page.root.shadowRoot.querySelector('input');
+    expect(input.getAttribute('value')).toBe('test value');
+  });
 });

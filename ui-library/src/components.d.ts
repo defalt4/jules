@@ -25,6 +25,9 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * Performance Optimization: Removed reflect: true to avoid unnecessary DOM updates during typing. The value is passed to the input element via the render method, so attribute reflection is not needed.
+         */
         "value": string;
     }
 }
@@ -89,6 +92,9 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * Performance Optimization: Removed reflect: true to avoid unnecessary DOM updates during typing. The value is passed to the input element via the render method, so attribute reflection is not needed.
+         */
         "value"?: string;
     }
     interface IntrinsicElements {
