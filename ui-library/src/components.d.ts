@@ -25,6 +25,9 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * Performance optimization: `reflect: true` is removed for value prop to prevent unnecessary attribute thrashing on every keystroke.
+         */
         "value": string;
     }
 }
@@ -89,6 +92,9 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * Performance optimization: `reflect: true` is removed for value prop to prevent unnecessary attribute thrashing on every keystroke.
+         */
         "value"?: string;
     }
     interface IntrinsicElements {
