@@ -25,6 +25,9 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * Performance optimization: `reflect: true` is removed to prevent unnecessary DOM attribute updates on every keystroke. The `value` property will still update and emit changes, but the host element's `value` attribute will not mirror it.
+         */
         "value": string;
     }
 }
@@ -89,6 +92,9 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * Performance optimization: `reflect: true` is removed to prevent unnecessary DOM attribute updates on every keystroke. The `value` property will still update and emit changes, but the host element's `value` attribute will not mirror it.
+         */
         "value"?: string;
     }
     interface IntrinsicElements {
