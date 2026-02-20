@@ -25,6 +25,9 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * The value of the input. Mutable to allow internal updates. Not reflected to attribute to improve performance by avoiding DOM updates on every keystroke.
+         */
         "value": string;
     }
 }
@@ -89,6 +92,9 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * The value of the input. Mutable to allow internal updates. Not reflected to attribute to improve performance by avoiding DOM updates on every keystroke.
+         */
         "value"?: string;
     }
     interface IntrinsicElements {
