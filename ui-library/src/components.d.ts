@@ -25,6 +25,9 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * Value of the input. Note: 'reflect' is intentionally false for performance (avoids expensive attribute updates on every keystroke).
+         */
         "value": string;
     }
 }
@@ -89,6 +92,9 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * Value of the input. Note: 'reflect' is intentionally false for performance (avoids expensive attribute updates on every keystroke).
+         */
         "value"?: string;
     }
     interface IntrinsicElements {
