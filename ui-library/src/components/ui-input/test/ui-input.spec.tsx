@@ -15,4 +15,21 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('should NOT reflect value prop to attribute', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    const el = page.root;
+    el.value = 'test value';
+    await page.waitForChanges();
+
+    // Verify property is updated
+    expect(el.value).toBe('test value');
+
+    // Verify attribute is NOT updated (performance optimization)
+    expect(el.getAttribute('value')).toBeNull();
+  });
 });
