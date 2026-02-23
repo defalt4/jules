@@ -25,6 +25,9 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * The value of the input. "reflect" is intentionally false to prevent attributes from syncing during every keypress, which improves performance.
+         */
         "value": string;
     }
 }
@@ -89,6 +92,9 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * The value of the input. "reflect" is intentionally false to prevent attributes from syncing during every keypress, which improves performance.
+         */
         "value"?: string;
     }
     interface IntrinsicElements {
