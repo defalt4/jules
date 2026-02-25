@@ -25,6 +25,9 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * Performance optimization: reflect: true removed to prevent unnecessary DOM updates on every keystroke.
+         */
         "value": string;
     }
 }
@@ -89,6 +92,9 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * Performance optimization: reflect: true removed to prevent unnecessary DOM updates on every keystroke.
+         */
         "value"?: string;
     }
     interface IntrinsicElements {
