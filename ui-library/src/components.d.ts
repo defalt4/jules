@@ -25,6 +25,9 @@ export namespace Components {
           * @default 'text'
          */
         "type": string;
+        /**
+          * Performance optimization: `reflect` is false to avoid unnecessary DOM updates on every keystroke. This prevents the browser from having to synchronize the JS property with the HTML attribute.
+         */
         "value": string;
     }
 }
@@ -89,6 +92,9 @@ declare namespace LocalJSX {
           * @default 'text'
          */
         "type"?: string;
+        /**
+          * Performance optimization: `reflect` is false to avoid unnecessary DOM updates on every keystroke. This prevents the browser from having to synchronize the JS property with the HTML attribute.
+         */
         "value"?: string;
     }
     interface IntrinsicElements {
