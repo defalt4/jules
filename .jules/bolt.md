@@ -1,0 +1,4 @@
+
+## 2025-02-13 - StencilJS Component Optimization: Avoid `reflect: true` for frequently changing state
+**Learning:** In StencilJS, setting `reflect: true` on a `@Prop` that changes frequently (such as the `value` prop of a text input on every keystroke) forces the DOM to continuously serialize and update the attribute on the host element. This causes unnecessary layout/paint overhead for properties that are usually bound to internal state rather than requiring DOM attribute visibility.
+**Action:** When creating high-frequency components (like inputs, sliders, etc.), ensure `reflect: true` is omitted from fast-changing `@Prop`s unless there's an explicit architectural need for the host element's attribute to mirror the internal property synchronously. Always write tests that ensure no attribute DOM thrashing happens when internal state changes.
