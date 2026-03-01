@@ -1,0 +1,3 @@
+## 2024-05-24 - Avoiding unnecessary DOM updates in StencilJS
+**Learning:** In StencilJS, properties on components set with `@Prop({ reflect: true })` will map changes back to the HTML DOM attribute. For frequently updating values like the text content of a `ui-input`, `reflect: true` forces a DOM attribute update on every single keystroke. This causes completely unnecessary overhead and a performance bottleneck.
+**Action:** Remove `reflect: true` on StencilJS component properties that update frequently (e.g. input values) unless specifically needed for external CSS attribute selectors or other explicit use cases.
