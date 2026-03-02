@@ -1,0 +1,3 @@
+## 2024-03-02 - StencilJS Property Reflection Performance
+**Learning:** Using `reflect: true` on frequently updated StencilJS component properties (like `value` on a `<ui-input>` driven by keystrokes) forces unnecessary synchronous DOM attribute updates on every change. This can cause main thread blocking and micro-stutters during rapid input, especially on lower-end devices.
+**Action:** Avoid using `reflect: true` for frequently changing properties like input values unless there is a specific need for CSS attribute selectors to target that dynamic state. If it is removed, ensure existing CSS doesn't depend on it and update tests to explicitly check that the DOM attribute remains unchanged to prevent regressions.
