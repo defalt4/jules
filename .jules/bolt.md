@@ -1,0 +1,3 @@
+## 2024-05-24 - Avoiding `reflect: true` for High-Frequency Prop Updates
+**Learning:** Using `reflect: true` on frequently updated properties (like `value` in an input component driven by keystrokes) causes unnecessary DOM attribute updates and potential re-renders. Stencil's performance degrades when synchronizing high-frequency internal state to DOM attributes, especially when the attribute is not strictly needed for CSS selectors.
+**Action:** When creating form inputs or other components with fast-changing internal state, omit `reflect: true` from the `@Prop()` decorator unless it's an explicit requirement for external CSS styling or framework integration that relies on attribute selectors.
