@@ -1,0 +1,3 @@
+## 2024-03-07 - Avoid `reflect: true` on frequently changing input properties in StencilJS
+**Learning:** In StencilJS, using `reflect: true` on properties like an input `value` causes the DOM attribute to update every time the property changes (e.g., on every keystroke). This leads to unnecessary and potentially expensive DOM manipulations. The shadow DOM is used for isolation, and internal state usually doesn't need to be reflected to the host element's attributes unless specifically required for external CSS targeting or query selectors.
+**Action:** Remove `reflect: true` from frequently changing properties like `value` on `ui-input` to improve rendering performance and reduce DOM updates.

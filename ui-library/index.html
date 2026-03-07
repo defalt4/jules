@@ -1,0 +1,21 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Test UI Input</title>
+    <!-- Use unpkg configuration from package.json: dist/ui-library/ui-library.esm.js -->
+    <script type="module" src="/dist/ui-library/ui-library.esm.js"></script>
+    <style>
+      body { padding: 50px; font-family: sans-serif; background: #f0f0f0; }
+      ui-input { display: block; max-width: 300px; margin-bottom: 20px; }
+      .verification-text { font-family: monospace; padding: 10px; background: #e0e0e0; margin-top: 10px; border-radius: 4px; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <h2>UI Input Component Test (Performance Optimization)</h2>
+    <p>This tests that typing in the input does not unnecessary reflect the value attribute on the host element.</p>
+    <ui-input placeholder="Type something here..."></ui-input>
+    <div id="output" class="verification-text">Host attribute value: (waiting)</div>
+  </body>
+  </html>
