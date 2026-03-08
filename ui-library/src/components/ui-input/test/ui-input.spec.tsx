@@ -15,4 +15,21 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('updates value property without reflecting to attribute', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input value="initial"></ui-input>`,
+    });
+
+    const uiInput = page.root as HTMLUiInputElement;
+    expect(uiInput.getAttribute('value')).toBe('initial');
+
+    // Change property
+    uiInput.value = 'updated';
+    await page.waitForChanges();
+
+    // Attribute should not change because reflect is false
+    expect(uiInput.getAttribute('value')).toBe('initial');
+  });
 });
