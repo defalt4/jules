@@ -1,0 +1,3 @@
+## 2024-05-14 - StencilJS DOM Mutation Performance bottleneck
+**Learning:** `reflect: true` on StencilJS `@Prop`s causes expensive and unnecessary DOM attribute updates on the host element. This is especially problematic for frequently updating properties like a text input's `value`, as it blocks the main thread during typing, causing lag.
+**Action:** When creating or optimizing StencilJS components, never use `reflect: true` for frequently changing properties (e.g., input values) to prevent unnecessary DOM mutations unless the attribute is strictly required for CSS styling or external framework integrations.
