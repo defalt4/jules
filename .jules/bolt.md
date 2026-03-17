@@ -1,0 +1,3 @@
+## 2024-05-24 - Avoid reflect: true for frequently updated properties in Stencil
+**Learning:** Using `@Prop({ reflect: true })` on properties like form input values (e.g., `value` on `<ui-input>`) forces StencilJS to write the value back to the DOM attribute on every change (e.g., every keystroke). This leads to unnecessary and potentially expensive DOM attribute updates that can degrade performance, especially on mobile devices or complex forms.
+**Action:** Remove `reflect: true` from `@Prop` decorators for values that change frequently, unless there is a specific need to style the component based on the attribute selector (e.g., `:host([value="something"])`). Use internal state and events for binding instead.
