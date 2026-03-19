@@ -1,0 +1,3 @@
+## 2024-10-24 - [Avoid `reflect: true` on frequently changing StencilJS properties]
+**Learning:** Setting `reflect: true` on StencilJS `@Prop` properties that change frequently (like input values) causes unnecessary, synchronized DOM updates. Since the internal state represents the single source of truth, synchronizing back to the DOM attribute is an expensive overhead without tangible benefit, assuming no CSS heavily relies on it.
+**Action:** Avoid using `reflect: true` for frequently changing properties (e.g., user input). Check associated CSS to ensure no styles break when the attribute selector is no longer updated.
