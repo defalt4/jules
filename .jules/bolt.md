@@ -1,0 +1,3 @@
+## 2024-03-26 - [Reflect True Performance]
+**Learning:** In StencilJS, using `reflect: true` on frequently changing properties like input values (`@Prop({ reflect: true }) value: string;`) causes significant performance overhead because it triggers unnecessary DOM updates on every keystroke as the attribute is updated.
+**Action:** Always omit `reflect: true` for frequently changing properties unless there is a specific CSS attribute selector or external reason that requires the DOM attribute to be kept in sync. Use standard line comments (`//`) for optimization notes to prevent them from being exported to documentation files.
