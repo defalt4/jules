@@ -1,0 +1,3 @@
+## 2024-04-01 - Optimizing StencilJS Input Component Reflections
+**Learning:** In StencilJS, using `reflect: true` on frequently updated properties (like the `value` of an input during fast typing) causes unnecessary and potentially expensive DOM attribute updates, which can degrade performance without providing additional functional value since the internal state handles the input.
+**Action:** Always omit `reflect: true` for frequently changing state properties (`value`, `checked`, etc.) in input components, unless there is a specific CSS attribute selector or external query dependency that genuinely requires the DOM attribute to stay synchronized with the property.
