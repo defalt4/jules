@@ -1,0 +1,3 @@
+## 2025-03-05 - [Unnecessary DOM updates in Stencil UI Components]
+**Learning:** In Stencil components, setting `@Prop({ reflect: true })` on frequently changing properties like input `value` causes unnecessary synchronous DOM attribute updates on every keystroke. This hurts performance and is generally an anti-pattern unless CSS attribute selectors or external JavaScript specifically depend on observing the attribute in the DOM.
+**Action:** Always omit `reflect: true` for frequently updating state properties (like text values, scroll positions) in custom elements. Reserve reflection strictly for stable, semantic properties or when CSS explicitly requires attribute-based styling.
