@@ -15,4 +15,17 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('does not reflect value to DOM attribute for performance', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input value="initial"></ui-input>`,
+    });
+
+    const uiInput = page.root as HTMLUiInputElement;
+    uiInput.value = 'changed';
+    await page.waitForChanges();
+
+    expect(uiInput.getAttribute('value')).toBe('initial');
+  });
 });
