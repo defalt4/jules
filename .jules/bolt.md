@@ -1,0 +1,3 @@
+## 2024-05-24 - Unnecessary DOM Updates from `reflect: true` in StencilJS
+**Learning:** In StencilJS, using `reflect: true` on properties that change frequently (like input values) causes the framework to update the corresponding DOM attribute on every change. This triggers a browser DOM update, which is slow and unnecessary if the CSS doesn't rely on the attribute for styling.
+**Action:** Default to `reflect: false` (the default behavior) for properties that update frequently, especially user inputs. Only use `reflect: true` when you need the state to be visible in the DOM for CSS attribute selectors or external script queries.
