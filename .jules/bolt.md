@@ -1,0 +1,3 @@
+## 2024-05-14 - Stencil `reflect: true` Performance Sink
+**Learning:** Using `@Prop({ reflect: true })` on frequently updating properties (like the `value` of an input during typing) forces unnecessary synchronous DOM mutations. Stencil will write the new value back to the host element's HTML attribute on every keystroke, which causes significant performance overhead and unnecessary re-renders.
+**Action:** Remove `reflect: true` from frequently mutating `@Prop` decorators unless there is a specific need for CSS attribute selectors to match the state. Ensure associated CSS does not rely on these attribute changes.
