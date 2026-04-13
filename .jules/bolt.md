@@ -1,0 +1,3 @@
+## 2025-03-01 - Avoid `reflect: true` on frequent input values
+**Learning:** Using `reflect: true` on frequently changing properties like an input's `value` in StencilJS components triggers unnecessary DOM attribute updates for every keystroke, which can severely bottleneck frontend performance on high-frequency events.
+**Action:** Remove `reflect: true` from frequently changing properties such as `@Prop() value` unless explicitly required for external CSS attribute selectors or standard DOM compliance. Rely on standard data binding instead.
