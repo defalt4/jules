@@ -1,0 +1,3 @@
+## 2024-03-01 - Avoid reflect: true for Stencil text inputs
+**Learning:** Using `reflect: true` on frequently changing properties like text input `value` causes unnecessary DOM attribute updates on every keystroke, hurting performance. Stencil syncs it back to the host element, which triggers browser reflow/repaint calculations.
+**Action:** Avoid `reflect: true` on properties that change rapidly (like user input values) unless the DOM attribute is specifically required for CSS styling or external query selectors.
