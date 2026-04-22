@@ -1,0 +1,3 @@
+## 2025-03-01 - [Avoid reflect: true on Stencil Properties]
+**Learning:** Avoid using `reflect: true` for frequently changing properties (e.g., input values) in StencilJS components to prevent unnecessary DOM updates.
+**Action:** When creating or optimizing StencilJS components, only use `reflect: true` for properties that need to be queried from the DOM or styled via CSS attribute selectors. For properties that hold state, like `value` in an input component, omit `reflect: true` to prevent performance degradation from continuous DOM attribute reflection.
