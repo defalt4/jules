@@ -15,4 +15,26 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('handles value changes correctly', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    const uiInput = page.root as HTMLUiInputElement;
+    const inputEl = page.root!.shadowRoot!.querySelector('input');
+
+    expect(uiInput.value).toBeUndefined();
+    expect(inputEl!.value).toBe('');
+
+    uiInput.value = 'test value';
+    await page.waitForChanges();
+
+    expect(uiInput.value).toBe('test value');
+    expect(inputEl!.value).toBe('test value');
+
+    // Assert that the value attribute is not reflected to the DOM element
+    expect(uiInput.getAttribute('value')).toBeNull();
+  });
 });
