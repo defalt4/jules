@@ -1,0 +1,3 @@
+## 2025-01-20 - StencilJS `reflect: true` causes excessive DOM mutations on frequent inputs
+**Learning:** In StencilJS, using `@Prop({ reflect: true })` on properties bound to frequent user input events (like a text input's `value`) causes the framework to write the property value back to the DOM as an HTML attribute on every keystroke. This causes unnecessary DOM mutations and can lead to performance bottlenecks, especially in complex components or low-end devices.
+**Action:** Remove `reflect: true` from `@Prop` decorators associated with high-frequency updates (like input values) unless the CSS explicitly relies on attribute selectors (e.g., `:host([value])`) or external frameworks require it for data-binding. Use internal state/property management instead.
