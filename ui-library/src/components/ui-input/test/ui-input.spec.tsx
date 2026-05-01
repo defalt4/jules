@@ -15,4 +15,21 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('updates the internal input value when the property is changed', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    const component = page.root as HTMLUiInputElement;
+    component.value = 'test value';
+    await page.waitForChanges();
+
+    const input = page.root.shadowRoot.querySelector('input');
+    expect(input.value).toBe('test value');
+
+    // Assert that the DOM attribute on the host element is not updated (since reflect: false)
+    expect(page.root.getAttribute('value')).toBeNull();
+  });
 });
