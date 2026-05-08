@@ -15,4 +15,21 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('does not reflect value to DOM attribute for performance', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    const component = page.root as HTMLUiInputElement;
+    component.value = 'new text';
+    await page.waitForChanges();
+
+    // The property should be updated
+    expect(component.value).toBe('new text');
+
+    // The DOM attribute should NOT reflect the value to avoid unnecessary mutations
+    expect(component.getAttribute('value')).toBeNull();
+  });
 });
