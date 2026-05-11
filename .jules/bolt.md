@@ -1,0 +1,3 @@
+## 2024-05-18 - [StencilJS Reflection on frequent props]
+**Learning:** Avoid using `reflect: true` on props that change frequently (like input values), as it causes unnecessary DOM mutations every time the value changes, which can lead to performance bottlenecks, unless the attribute is strictly necessary for CSS attribute selectors.
+**Action:** When creating components with frequent state changes, omit `reflect: true` unless there's a strong reason (like styling hooks). Use property bindings instead.
