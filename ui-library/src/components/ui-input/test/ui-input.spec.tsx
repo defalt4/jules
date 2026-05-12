@@ -15,4 +15,22 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('does not reflect value property to the DOM attribute', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    // Explicitly cast to element type to access component properties
+    const el = page.root as HTMLUiInputElement;
+    el.value = 'typed text';
+
+    // Wait for changes to process
+    await page.waitForChanges();
+
+    // Value attribute should not be set on the host element
+    expect(page.root.hasAttribute('value')).toBe(false);
+    expect(page.root.getAttribute('value')).toBeNull();
+  });
 });
