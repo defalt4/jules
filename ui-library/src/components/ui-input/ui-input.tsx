@@ -6,7 +6,10 @@ import { Component, Prop, h, Event, EventEmitter } from '@stencil/core';
   shadow: true,
 })
 export class UiInput {
-  @Prop({ mutable: true, reflect: true }) value: string;
+  // ⚡ Bolt Performance Optimization:
+  // Removed `reflect: true` from `value`. It triggers expensive and unnecessary
+  // DOM mutations on every keystroke. Removing it reduces DOM thrashing.
+  @Prop({ mutable: true }) value: string;
   @Prop() placeholder: string;
   @Prop() type: string = 'text';
 

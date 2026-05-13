@@ -15,4 +15,19 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('does not reflect value changes to the DOM attribute (performance)', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    const uiInput = page.root as HTMLUiInputElement;
+    uiInput.value = 'new text';
+    await page.waitForChanges();
+
+    // Verify the value was updated internally but the DOM attribute wasn't added
+    expect(uiInput.value).toBe('new text');
+    expect(uiInput.getAttribute('value')).toBeNull();
+  });
 });
