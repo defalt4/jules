@@ -15,4 +15,22 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+  it('does not reflect value to DOM attribute for performance', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    // Simulate setting the value programmatically
+    const component = page.root;
+    component.value = 'new value';
+    await page.waitForChanges();
+
+    // The inner input should have the value
+    const innerInput = page.root.shadowRoot.querySelector('input');
+    expect(innerInput.value).toBe('new value');
+
+    // The host element should NOT have the attribute
+    expect(component.hasAttribute('value')).toBe(false);
+  });
 });
