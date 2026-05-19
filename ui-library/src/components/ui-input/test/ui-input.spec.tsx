@@ -15,4 +15,18 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('does not reflect value attribute to DOM for performance', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    const component = page.root as HTMLUiInputElement;
+    component.value = 'test-value';
+    await page.waitForChanges();
+
+    // Verify value is not reflected as an attribute on the host element
+    expect(component.hasAttribute('value')).toBe(false);
+  });
 });
