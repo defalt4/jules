@@ -15,4 +15,23 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('should not reflect value property to DOM attribute', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input placeholder="Enter text"></ui-input>`,
+    });
+
+    const uiInput = page.root as HTMLUiInputElement;
+
+    // Set the property
+    uiInput.value = 'new value';
+    await page.waitForChanges();
+
+    // Verify it works internally
+    expect(uiInput.value).toBe('new value');
+
+    // Ensure the attribute does NOT reflect to the DOM
+    expect(uiInput.getAttribute('value')).toBeNull();
+  });
 });
