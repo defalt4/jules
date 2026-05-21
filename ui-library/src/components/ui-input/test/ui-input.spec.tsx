@@ -15,4 +15,17 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('does not reflect value to DOM attribute to prevent expensive mutations', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    const el = page.root as HTMLUiInputElement;
+    el.value = 'new text';
+    await page.waitForChanges();
+
+    expect(el.hasAttribute('value')).toBe(false);
+  });
 });
