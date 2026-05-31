@@ -2,6 +2,18 @@ import { newSpecPage } from '@stencil/core/testing';
 import { UiInput } from '../ui-input';
 
 describe('ui-input', () => {
+  it('does not reflect value to DOM attribute for performance', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    page.root.value = 'new value';
+    await page.waitForChanges();
+
+    expect(page.root.getAttribute('value')).toBeNull();
+  });
+
   it('renders', async () => {
     const page = await newSpecPage({
       components: [UiInput],
