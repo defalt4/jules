@@ -1,0 +1,3 @@
+## 2025-06-22 - StencilJS Input Reflection Anti-Pattern
+**Learning:** Using `@Prop({ reflect: true })` on frequently updated properties like `value` in text inputs causes unnecessary and expensive DOM attribute mutations on every keystroke, degrading performance.
+**Action:** Remove `reflect: true` from frequently changing properties in Stencil components unless explicitly required for CSS targeting.
