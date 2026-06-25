@@ -1,0 +1,3 @@
+## 2024-05-24 - Avoid reflect: true on frequent inputs
+**Learning:** In StencilJS components, using `@Prop({ reflect: true })` on frequently updated properties (like `value` in text inputs) triggers unnecessary and expensive DOM attribute mutations on every keystroke, which degrades performance.
+**Action:** Remove `reflect: true` from frequently updated properties unless CSS targeting or external querying strictly requires the attribute to be present in the DOM.
