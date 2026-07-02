@@ -15,4 +15,22 @@ describe('ui-input', () => {
       </ui-input>
     `);
   });
+
+  it('does not reflect value to DOM to avoid performance issues', async () => {
+    const page = await newSpecPage({
+      components: [UiInput],
+      html: `<ui-input></ui-input>`,
+    });
+
+    page.root.value = 'new value';
+    await page.waitForChanges();
+
+    expect(page.root).toEqualHtml(`
+      <ui-input>
+        <mock:shadow-root>
+          <input class="ui-input" type="text" value="new value">
+        </mock:shadow-root>
+      </ui-input>
+    `);
+  });
 });
