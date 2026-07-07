@@ -1,0 +1,3 @@
+## 2024-05-18 - [Optimized ui-input for performance]
+**Learning:** Found an unnecessary DOM attribute mutation on every keystroke because of `@Prop({ reflect: true })` on the `value` prop in the Stencil `ui-input` component. Standard HTML input fields do not reflect the `value` property back to the DOM as an attribute while typing, so we can disable this flag to reduce expensive rendering operations without changing visual behavior or functionality.
+**Action:** Next time, carefully evaluate if `reflect: true` is strictly necessary on high-frequency updated state variables, particularly `value` in text inputs.
